@@ -1,0 +1,30 @@
+all: run_eduk.out run_ukp5.out test_ukp5.out run_per.out run_dom.out
+
+CC=g++
+# The -ftrapv makes the program abort if there's and integer overflow.
+# This makes easies to debug overflow errors.
+CFLAGS=-std=c++11 -Wall -Wpedantic -Wconversion -lboost_filesystem -lboost_system -ftrapv -O3 #-g
+H_DEPS=ukp_common.hpp test_common.hpp
+UKP5_DEPS=ukp5.hpp periodicity.hpp dominance.hpp
+DEFS=-DHBM_CHECK_PERIODICITY -DHBM_XOR_SWAP
+
+run_eduk.out: run_eduk.cpp eduk.hpp wrapper.hpp $(H_DEPS)
+	$(CC) -o $@ run_eduk.cpp $(CFLAGS) $(DEFS)
+
+run_ukp5.out: run_ukp5.cpp $(UKP5_DEPS) $(H_DEPS)
+	$(CC) -o $@ run_ukp5.cpp $(CFLAGS) $(DEFS)
+
+test_ukp5.out: test_ukp5.cpp $(UKP5_DEPS) $(H_DEPS)
+	$(CC) -o $@ test_ukp5.cpp $(CFLAGS) $(DEFS)
+
+run_per.out: run_per.cpp periodicity.hpp wrapper.hpp $(H_DEPS)
+	$(CC) -o $@ run_per.cpp $(CFLAGS) $(DEFS)
+
+run_dom.out: run_dom.cpp dominance.hpp wrapper.hpp $(H_DEPS)
+	$(CC) -o $@ run_dom.cpp $(CFLAGS) $(DEFS)
+
+.PHONY: clean
+
+clean:
+	rm *.out
+

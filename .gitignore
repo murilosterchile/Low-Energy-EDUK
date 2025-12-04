@@ -1,41 +1,37 @@
-# Prerequisites
-*.d
+# vim
+*.swp
+*.swo
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Linker files
-*.ilk
-
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
+# c++
 *.out
-*.app
+*.o
 
-# debug information files
-*.dwo
+# haskell
+*.hi
+
+# material with copyrights
+papers/
+codes/third_party_code/
+
+# instances that are too big for the repository
+data/sukp/too_big_instances/
+data/ukp/too_big_instances/
+
+# folder used by sh scripts for temporary or final storage
+data/results/tmp/
+
+# latex
+*.aux
+*.bbl
+*.log
+*.blg
+latex/**/*.pdf
+
+# R workspace
+.RData
+.Rhistory
+
+# CPlex and GLPK Knapsack Instances Data
+*.lp
+*.mod
+
