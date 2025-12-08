@@ -1,3 +1,6 @@
+// Alterar o código para Low Energy
+// 
+
 #ifndef HBM_EDUK_HPP
 #define HBM_EDUK_HPP
 
@@ -155,17 +158,16 @@ namespace hbm {
 
       Filter(LazyList<W, P> * l, P limit) : l(l), limit(limit) { }
 
-      bool get_next(item_t<W, P>& i) {
-        bool has_next = l->get_next(i);
-        while (has_next && i.p <= limit) {
-          has_next = l->get_next(i);
+    bool get_next(item_t<W, P>& i) {
+        while (true) {
+            if (!l->get_next(i)) return false;
+            if (i.p > limit) {
+                limit = i.p;
+                return true;
+            }
         }
-        if (has_next) {
-          limit = i.p;
-        }
+    }
 
-        return has_next;
-      }
     };
 
     /// Merge two LazyLists, as in mergesort, always choose the smaller between
@@ -294,9 +296,12 @@ namespace hbm {
        * THE INTERNAL DATA IS REALLOCATED AND THE OLD POINTERS TO INTERNAL
        * OBJECTS LOSE THEIR MEANING)
        * */
-      forward_list< S<W, P, I>::iterator > its;
+      deque< S<W, P, I>::iterator > its;
 
       S(I k, W c, const vector< item_t<W, P> > &items) {
+
+        computed.reserve(1024);  
+
         if (k > 0) {
           empty = false;
           // Combine the lazy functions. This is the algorithm described at
@@ -322,7 +327,6 @@ namespace hbm {
         if (!empty) computed.push_back(next);
         else { // Is this correct?
           computed.clear();
-          computed.shrink_to_fit();
         }
 
         return !empty;
@@ -345,8 +349,7 @@ namespace hbm {
 
         // Another possibility is to verify if (m > computed.size()/MAGIC_CONST)
         if (m > HBM_MAX_MEMORY_WASTED_BY_S) {
-          vector< item_t<W, P> > new_v(computed.cbegin()+m, computed.cend());
-          computed.swap(new_v);
+            computed.erase(computed.begin(), computed.begin() + m);
 
           for (auto it = its.begin(); it != its.end(); ++it) {
             it->ix = it->ix - m;
